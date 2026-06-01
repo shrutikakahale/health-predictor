@@ -2,10 +2,10 @@
 
 import os
 import re
+import sqlite3
 from datetime import date, datetime
 
-from flask import Flask, render_template, request, jsonify
-from flask_sqlalchemy import SQLAlchemy
+from flask import Flask, render_template, request, jsonify, g
 from email_validator import validate_email, EmailNotValidError
 
 import ml_predictor
@@ -15,51 +15,69 @@ app = Flask(__name__)
 
 # make sure the instance folder exists for the SQLite file
 os.makedirs(app.instance_path, exist_ok=True)
-db_path = os.path.join(app.instance_path, "patients.db")
-
-app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///" + db_path
-app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
-app.config["JSON_SORT_KEYS"] = False
-
-db = SQLAlchemy(app)
+DB_PATH = os.path.join(app.instance_path, "patients.db")
 
 
 # ---------------------------------------------------------------
-# Database model
+# Database helpers
 # ---------------------------------------------------------------
-class Patient(db.Model):
-    __tablename__ = "patients"
+def get_db():
+    # one connection per request, stored on Flask's `g` object
+    if "db" not in g:
+        conn = sqlite3.connect(DB_PATH)
+        conn.row_factory = sqlite3.Row  # so we can access columns by name
+        g.db = conn
+    return g.db
 
-    id = db.Column(db.Integer, primary_key=True)
-    full_name = db.Column(db.String(120), nullable=False)
-    date_of_birth = db.Column(db.Date, nullable=False)
-    email = db.Column(db.String(120), nullable=False)
-    glucose = db.Column(db.Float, nullable=False)
-    haemoglobin = db.Column(db.Float, nullable=False)
-    cholesterol = db.Column(db.Float, nullable=False)
-    remarks = db.Column(db.Text)
-    predicted_condition = db.Column(db.String(60))
-    confidence = db.Column(db.Float)
-    created_at = db.Column(db.DateTime, default=datetime.utcnow)
-    updated_at = db.Column(
-        db.DateTime, default=datetime.utcnow, onupdate=datetime.utcnow
+
+@app.teardown_appcontext
+def close_db(exception=None):
+    conn = g.pop("db", None)
+    if conn is not None:
+        conn.close()
+
+
+def init_db():
+    # create the patients table on first run
+    conn = sqlite3.connect(DB_PATH)
+    conn.execute(
+        """
+        CREATE TABLE IF NOT EXISTS patients (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            full_name TEXT NOT NULL,
+            date_of_birth TEXT NOT NULL,
+            email TEXT NOT NULL,
+            glucose REAL NOT NULL,
+            haemoglobin REAL NOT NULL,
+            cholesterol REAL NOT NULL,
+            remarks TEXT,
+            predicted_condition TEXT,
+            confidence REAL,
+            created_at TEXT,
+            updated_at TEXT
+        )
+        """
     )
+    conn.commit()
+    conn.close()
 
-    def to_dict(self):
-        return {
-            "id": self.id,
-            "full_name": self.full_name,
-            "date_of_birth": self.date_of_birth.isoformat(),
-            "email": self.email,
-            "glucose": self.glucose,
-            "haemoglobin": self.haemoglobin,
-            "cholesterol": self.cholesterol,
-            "remarks": self.remarks,
-            "predicted_condition": self.predicted_condition,
-            "confidence": self.confidence,
-            "created_at": self.created_at.isoformat() if self.created_at else None,
-            "updated_at": self.updated_at.isoformat() if self.updated_at else None,
-        }
+
+def row_to_dict(row):
+    # turn a sqlite3.Row into a plain dict for JSON
+    return {
+        "id": row["id"],
+        "full_name": row["full_name"],
+        "date_of_birth": row["date_of_birth"],
+        "email": row["email"],
+        "glucose": row["glucose"],
+        "haemoglobin": row["haemoglobin"],
+        "cholesterol": row["cholesterol"],
+        "remarks": row["remarks"],
+        "predicted_condition": row["predicted_condition"],
+        "confidence": row["confidence"],
+        "created_at": row["created_at"],
+        "updated_at": row["updated_at"],
+    }
 
 
 # ---------------------------------------------------------------
@@ -148,16 +166,20 @@ def home():
 
 @app.get("/api/patients")
 def list_patients():
-    patients = Patient.query.order_by(Patient.created_at.desc()).all()
-    return jsonify([p.to_dict() for p in patients])
+    db = get_db()
+    rows = db.execute(
+        "SELECT * FROM patients ORDER BY created_at DESC"
+    ).fetchall()
+    return jsonify([row_to_dict(r) for r in rows])
 
 
 @app.get("/api/patients/<int:pid>")
 def get_patient(pid):
-    p = db.session.get(Patient, pid)
-    if not p:
+    db = get_db()
+    row = db.execute("SELECT * FROM patients WHERE id = ?", (pid,)).fetchone()
+    if row is None:
         return jsonify({"error": "Patient not found."}), 404
-    return jsonify(p.to_dict())
+    return jsonify(row_to_dict(row))
 
 
 @app.post("/api/patients")
@@ -174,26 +196,41 @@ def create_patient():
         cholesterol=cleaned["cholesterol"],
     )
 
-    p = Patient(
-        full_name=cleaned["full_name"],
-        date_of_birth=cleaned["date_of_birth"],
-        email=cleaned["email"],
-        glucose=cleaned["glucose"],
-        haemoglobin=cleaned["haemoglobin"],
-        cholesterol=cleaned["cholesterol"],
-        remarks=pred["remarks"],
-        predicted_condition=pred["condition"],
-        confidence=pred["confidence"],
+    now = datetime.utcnow().isoformat()
+    db = get_db()
+    cursor = db.execute(
+        """
+        INSERT INTO patients
+            (full_name, date_of_birth, email, glucose, haemoglobin, cholesterol,
+             remarks, predicted_condition, confidence, created_at, updated_at)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        """,
+        (
+            cleaned["full_name"],
+            cleaned["date_of_birth"].isoformat(),
+            cleaned["email"],
+            cleaned["glucose"],
+            cleaned["haemoglobin"],
+            cleaned["cholesterol"],
+            pred["remarks"],
+            pred["condition"],
+            pred["confidence"],
+            now,
+            now,
+        ),
     )
-    db.session.add(p)
-    db.session.commit()
-    return jsonify(p.to_dict()), 201
+    db.commit()
+    new_id = cursor.lastrowid
+
+    row = db.execute("SELECT * FROM patients WHERE id = ?", (new_id,)).fetchone()
+    return jsonify(row_to_dict(row)), 201
 
 
 @app.put("/api/patients/<int:pid>")
 def update_patient(pid):
-    p = db.session.get(Patient, pid)
-    if not p:
+    db = get_db()
+    row = db.execute("SELECT * FROM patients WHERE id = ?", (pid,)).fetchone()
+    if row is None:
         return jsonify({"error": "Patient not found."}), 404
 
     data = request.get_json(silent=True) or {}
@@ -208,27 +245,44 @@ def update_patient(pid):
         cholesterol=cleaned["cholesterol"],
     )
 
-    p.full_name = cleaned["full_name"]
-    p.date_of_birth = cleaned["date_of_birth"]
-    p.email = cleaned["email"]
-    p.glucose = cleaned["glucose"]
-    p.haemoglobin = cleaned["haemoglobin"]
-    p.cholesterol = cleaned["cholesterol"]
-    p.remarks = pred["remarks"]
-    p.predicted_condition = pred["condition"]
-    p.confidence = pred["confidence"]
+    now = datetime.utcnow().isoformat()
+    db.execute(
+        """
+        UPDATE patients SET
+            full_name = ?, date_of_birth = ?, email = ?,
+            glucose = ?, haemoglobin = ?, cholesterol = ?,
+            remarks = ?, predicted_condition = ?, confidence = ?, updated_at = ?
+        WHERE id = ?
+        """,
+        (
+            cleaned["full_name"],
+            cleaned["date_of_birth"].isoformat(),
+            cleaned["email"],
+            cleaned["glucose"],
+            cleaned["haemoglobin"],
+            cleaned["cholesterol"],
+            pred["remarks"],
+            pred["condition"],
+            pred["confidence"],
+            now,
+            pid,
+        ),
+    )
+    db.commit()
 
-    db.session.commit()
-    return jsonify(p.to_dict())
+    row = db.execute("SELECT * FROM patients WHERE id = ?", (pid,)).fetchone()
+    return jsonify(row_to_dict(row))
 
 
 @app.delete("/api/patients/<int:pid>")
 def delete_patient(pid):
-    p = db.session.get(Patient, pid)
-    if not p:
+    db = get_db()
+    row = db.execute("SELECT * FROM patients WHERE id = ?", (pid,)).fetchone()
+    if row is None:
         return jsonify({"error": "Patient not found."}), 404
-    db.session.delete(p)
-    db.session.commit()
+
+    db.execute("DELETE FROM patients WHERE id = ?", (pid,))
+    db.commit()
     return jsonify({"status": "deleted", "id": pid})
 
 
@@ -249,9 +303,8 @@ def predict_preview():
     return jsonify(pred)
 
 
-# create tables on first run
-with app.app_context():
-    db.create_all()
+# create the table on first run
+init_db()
 
 
 if __name__ == "__main__":
