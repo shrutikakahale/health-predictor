@@ -1,0 +1,501 @@
+age,glucose,haemoglobin,cholesterol,condition
+20,98,10.1,304,Anemia Risk
+50,191,9.8,170,Diabetes Risk
+78,120,8.2,170,Anemia Risk
+46,163,14.2,255,Diabetes Risk
+84,231,16.7,181,Diabetes Risk
+85,211,8.4,271,Multiple Risks
+43,98,13.8,212,Normal
+54,136,10.2,225,Anemia Risk
+71,131,8.0,199,Anemia Risk
+69,157,11.6,139,Diabetes Risk
+31,84,17.7,259,Heart Risk
+62,96,15.1,190,Normal
+46,71,11.1,150,Anemia Risk
+38,117,10.2,316,Anemia Risk
+63,133,10.4,252,Anemia Risk
+55,154,16.9,222,Diabetes Risk
+34,93,13.1,188,Normal
+22,84,9.7,256,Anemia Risk
+20,209,7.6,292,Multiple Risks
+30,220,16.3,341,Diabetes Risk
+85,148,14.1,284,Diabetes Risk
+47,207,17.5,332,Diabetes Risk
+23,139,10.1,344,Anemia Risk
+45,80,14.9,324,Heart Risk
+30,240,16.3,188,Diabetes Risk
+40,98,8.1,326,Anemia Risk
+32,121,8.0,171,Anemia Risk
+41,190,14.7,134,Diabetes Risk
+21,150,16.4,296,Diabetes Risk
+65,190,14.4,248,Diabetes Risk
+78,179,14.9,201,Diabetes Risk
+85,104,12.5,271,Heart Risk
+66,185,12.4,315,Diabetes Risk
+19,119,8.4,151,Anemia Risk
+71,146,12.7,202,Diabetes Risk
+21,153,8.4,175,Diabetes Risk
+60,155,7.4,216,Diabetes Risk
+70,244,13.7,310,Diabetes Risk
+59,228,9.7,256,Multiple Risks
+66,92,10.0,313,Anemia Risk
+67,121,14.5,172,Normal
+40,244,17.1,180,Diabetes Risk
+82,84,17.7,302,Heart Risk
+54,111,9.1,316,Anemia Risk
+81,173,12.8,278,Diabetes Risk
+68,189,15.9,219,Diabetes Risk
+24,178,14.0,164,Diabetes Risk
+69,232,18.0,342,Diabetes Risk
+52,88,13.9,249,Heart Risk
+77,183,12.0,200,Diabetes Risk
+84,190,16.6,288,Diabetes Risk
+25,144,12.8,187,Diabetes Risk
+44,242,10.7,332,Multiple Risks
+29,222,16.6,184,Diabetes Risk
+73,146,13.3,221,Diabetes Risk
+55,235,15.8,259,Diabetes Risk
+22,228,11.6,317,Multiple Risks
+47,183,9.9,349,Multiple Risks
+50,196,10.7,133,Diabetes Risk
+78,85,13.2,166,Normal
+82,229,7.9,272,Multiple Risks
+53,205,9.5,241,Multiple Risks
+40,157,17.5,227,Diabetes Risk
+60,87,10.7,309,Anemia Risk
+43,119,13.0,305,Heart Risk
+28,247,16.2,240,Diabetes Risk
+60,194,7.4,240,Diabetes Risk
+74,93,15.2,145,Normal
+68,238,12.4,319,Diabetes Risk
+29,166,7.8,138,Diabetes Risk
+58,218,10.5,139,Diabetes Risk
+27,123,7.9,311,Anemia Risk
+53,85,8.4,284,Anemia Risk
+66,201,12.5,257,Diabetes Risk
+79,177,13.5,342,Diabetes Risk
+49,157,11.1,317,Multiple Risks
+30,164,14.3,120,Diabetes Risk
+32,146,11.3,275,Multiple Risks
+82,187,15.4,313,Diabetes Risk
+47,246,9.1,244,Multiple Risks
+82,225,11.0,268,Multiple Risks
+65,107,14.4,306,Heart Risk
+73,178,14.6,198,Diabetes Risk
+22,82,14.6,308,Heart Risk
+30,106,11.6,120,Anemia Risk
+57,171,9.2,242,Multiple Risks
+38,212,14.6,344,Diabetes Risk
+78,169,16.7,324,Diabetes Risk
+26,142,15.5,338,Diabetes Risk
+78,117,16.2,127,Normal
+76,102,11.9,190,Anemia Risk
+78,239,17.1,165,Diabetes Risk
+57,159,9.8,195,Diabetes Risk
+20,113,8.3,346,Anemia Risk
+20,243,16.1,164,Diabetes Risk
+55,208,8.7,246,Multiple Risks
+34,212,9.9,338,Multiple Risks
+39,134,13.0,293,Heart Risk
+49,182,10.2,248,Multiple Risks
+23,183,13.2,146,Diabetes Risk
+22,169,11.3,152,Diabetes Risk
+78,89,8.8,273,Anemia Risk
+61,80,10.8,185,Anemia Risk
+75,108,12.7,342,Heart Risk
+33,161,11.8,258,Multiple Risks
+82,245,9.3,174,Diabetes Risk
+57,100,13.5,225,Normal
+22,117,11.8,221,Anemia Risk
+57,73,13.6,321,Heart Risk
+63,244,10.1,248,Multiple Risks
+53,93,17.4,176,Normal
+75,162,16.0,208,Diabetes Risk
+53,175,11.7,326,Multiple Risks
+47,136,13.2,314,Heart Risk
+39,188,9.3,349,Multiple Risks
+48,239,17.7,317,Diabetes Risk
+35,232,11.8,120,Diabetes Risk
+32,235,9.8,181,Diabetes Risk
+56,216,10.6,137,Diabetes Risk
+23,75,7.8,333,Anemia Risk
+43,123,17.9,140,Normal
+42,117,13.7,341,Heart Risk
+28,155,12.6,164,Diabetes Risk
+52,222,15.0,228,Diabetes Risk
+34,227,10.9,322,Multiple Risks
+83,178,9.7,187,Diabetes Risk
+69,94,12.9,213,Normal
+18,232,17.3,282,Diabetes Risk
+53,174,17.0,279,Diabetes Risk
+63,162,12.7,244,Diabetes Risk
+58,232,10.1,246,Multiple Risks
+48,225,16.3,279,Diabetes Risk
+81,180,15.6,342,Diabetes Risk
+26,156,7.2,200,Diabetes Risk
+54,242,16.8,174,Diabetes Risk
+71,82,14.1,219,Normal
+38,104,15.2,348,Heart Risk
+20,85,14.1,157,Normal
+55,127,16.6,140,Normal
+70,242,12.9,163,Diabetes Risk
+85,100,10.6,337,Anemia Risk
+62,234,14.6,329,Diabetes Risk
+50,90,15.4,333,Heart Risk
+39,154,15.9,215,Diabetes Risk
+70,230,10.4,186,Diabetes Risk
+52,90,12.7,249,Heart Risk
+59,70,9.0,347,Anemia Risk
+83,78,10.3,223,Anemia Risk
+74,198,7.2,242,Multiple Risks
+57,114,16.6,331,Heart Risk
+77,196,14.4,347,Diabetes Risk
+64,87,13.8,341,Heart Risk
+31,195,11.0,335,Multiple Risks
+52,166,11.6,238,Diabetes Risk
+24,134,11.8,266,Anemia Risk
+61,133,12.6,216,Normal
+36,116,8.8,286,Anemia Risk
+31,190,9.0,200,Diabetes Risk
+31,88,7.6,315,Anemia Risk
+21,90,13.4,299,Heart Risk
+20,157,14.3,233,Diabetes Risk
+44,79,17.4,252,Heart Risk
+64,244,17.3,120,Diabetes Risk
+32,85,14.3,223,Normal
+75,154,8.9,249,Multiple Risks
+78,70,13.1,121,Normal
+78,88,9.5,331,Anemia Risk
+29,79,10.7,275,Anemia Risk
+77,97,13.7,290,Heart Risk
+20,217,12.2,158,Diabetes Risk
+24,190,8.4,348,Multiple Risks
+29,109,10.0,265,Anemia Risk
+81,241,12.0,307,Diabetes Risk
+59,225,8.7,229,Diabetes Risk
+35,180,16.9,304,Diabetes Risk
+29,109,16.6,148,Normal
+20,201,17.9,284,Diabetes Risk
+39,217,14.9,250,Diabetes Risk
+39,201,15.7,285,Diabetes Risk
+25,144,13.7,310,Diabetes Risk
+57,221,7.3,336,Multiple Risks
+71,74,13.5,165,Normal
+67,163,16.8,278,Diabetes Risk
+32,77,16.8,186,Normal
+45,72,10.3,255,Anemia Risk
+82,246,8.3,152,Diabetes Risk
+24,218,9.5,189,Diabetes Risk
+43,201,13.4,234,Diabetes Risk
+70,188,10.6,283,Multiple Risks
+28,184,7.3,294,Multiple Risks
+46,208,7.7,320,Multiple Risks
+27,211,16.0,200,Diabetes Risk
+24,219,8.3,286,Multiple Risks
+64,217,8.0,260,Multiple Risks
+28,238,10.1,350,Multiple Risks
+39,176,10.0,343,Multiple Risks
+25,148,9.5,324,Multiple Risks
+25,240,16.9,289,Diabetes Risk
+49,243,8.0,120,Diabetes Risk
+43,250,18.0,306,Diabetes Risk
+77,98,16.0,123,Normal
+57,154,14.2,324,Diabetes Risk
+60,164,7.4,341,Multiple Risks
+27,227,10.3,260,Multiple Risks
+73,103,16.2,247,Heart Risk
+54,223,8.7,336,Multiple Risks
+55,101,16.9,168,Normal
+37,126,10.0,202,Anemia Risk
+33,178,14.2,177,Diabetes Risk
+42,199,7.5,128,Diabetes Risk
+56,164,17.6,148,Diabetes Risk
+70,214,14.6,317,Diabetes Risk
+30,127,7.3,319,Anemia Risk
+33,203,17.1,122,Diabetes Risk
+27,98,9.4,120,Anemia Risk
+27,117,7.9,134,Anemia Risk
+35,176,13.8,313,Diabetes Risk
+54,153,9.7,148,Diabetes Risk
+42,202,13.4,257,Diabetes Risk
+43,199,9.7,179,Diabetes Risk
+24,177,14.3,274,Diabetes Risk
+58,218,10.2,262,Multiple Risks
+82,74,17.3,137,Normal
+83,170,9.2,221,Diabetes Risk
+47,222,10.2,129,Diabetes Risk
+55,102,7.8,293,Anemia Risk
+24,83,16.1,144,Normal
+32,181,7.9,253,Multiple Risks
+25,225,11.1,124,Diabetes Risk
+61,154,8.7,298,Multiple Risks
+72,226,15.3,128,Diabetes Risk
+38,88,8.2,317,Anemia Risk
+50,205,8.5,243,Multiple Risks
+62,187,9.3,223,Diabetes Risk
+65,244,13.4,300,Diabetes Risk
+73,73,15.4,220,Normal
+35,142,14.3,227,Diabetes Risk
+39,202,8.2,189,Diabetes Risk
+60,114,11.5,128,Anemia Risk
+66,132,8.2,245,Anemia Risk
+40,241,16.9,215,Diabetes Risk
+42,217,11.8,219,Diabetes Risk
+38,108,15.7,191,Normal
+27,212,17.5,120,Diabetes Risk
+26,225,17.3,309,Diabetes Risk
+56,216,11.0,345,Multiple Risks
+83,233,8.6,346,Multiple Risks
+61,176,10.8,185,Diabetes Risk
+76,174,12.8,161,Diabetes Risk
+32,83,7.2,224,Anemia Risk
+28,133,10.2,155,Anemia Risk
+26,99,16.3,275,Heart Risk
+73,170,8.3,313,Multiple Risks
+53,129,16.3,138,Normal
+28,135,17.0,211,Normal
+55,102,9.7,318,Anemia Risk
+74,134,16.2,145,Normal
+51,130,12.4,169,Normal
+83,167,12.0,237,Diabetes Risk
+45,93,10.8,130,Anemia Risk
+81,157,17.8,129,Diabetes Risk
+74,89,10.7,181,Anemia Risk
+40,84,7.8,143,Anemia Risk
+40,105,15.8,302,Heart Risk
+42,144,9.1,324,Multiple Risks
+29,155,13.9,251,Diabetes Risk
+53,74,8.4,210,Anemia Risk
+36,216,15.4,238,Diabetes Risk
+20,191,7.1,154,Diabetes Risk
+20,72,11.7,254,Anemia Risk
+54,248,15.0,272,Diabetes Risk
+29,98,7.1,153,Anemia Risk
+78,105,7.9,269,Anemia Risk
+21,248,15.5,249,Diabetes Risk
+54,184,13.3,299,Diabetes Risk
+53,244,9.4,181,Diabetes Risk
+18,241,8.2,318,Multiple Risks
+70,249,10.0,269,Multiple Risks
+46,127,13.0,209,Normal
+85,70,10.4,202,Anemia Risk
+84,156,7.0,302,Multiple Risks
+43,169,12.2,204,Diabetes Risk
+32,217,7.8,169,Diabetes Risk
+52,132,17.6,241,Heart Risk
+65,179,9.2,234,Diabetes Risk
+18,195,9.2,221,Diabetes Risk
+48,163,16.5,191,Diabetes Risk
+57,137,16.7,236,Normal
+52,181,14.1,174,Diabetes Risk
+69,183,17.0,190,Diabetes Risk
+33,174,7.8,125,Diabetes Risk
+57,203,15.6,207,Diabetes Risk
+29,148,11.4,155,Diabetes Risk
+64,202,9.6,139,Diabetes Risk
+21,78,16.8,305,Heart Risk
+54,89,11.6,325,Anemia Risk
+83,126,10.7,234,Anemia Risk
+45,80,16.9,161,Normal
+84,82,13.0,231,Normal
+47,73,16.7,171,Normal
+84,97,7.2,163,Anemia Risk
+50,156,9.9,318,Multiple Risks
+37,80,8.3,145,Anemia Risk
+78,220,10.8,156,Diabetes Risk
+58,216,9.8,300,Multiple Risks
+31,93,7.6,218,Anemia Risk
+39,203,13.9,205,Diabetes Risk
+36,135,10.3,219,Anemia Risk
+69,174,11.6,246,Multiple Risks
+79,72,10.0,199,Anemia Risk
+84,233,10.0,128,Diabetes Risk
+67,223,17.2,255,Diabetes Risk
+22,130,13.0,332,Heart Risk
+66,145,12.2,325,Diabetes Risk
+84,76,14.9,318,Heart Risk
+49,157,9.0,207,Diabetes Risk
+68,97,14.9,270,Heart Risk
+35,204,13.6,121,Diabetes Risk
+77,214,7.6,347,Multiple Risks
+57,101,15.0,138,Normal
+57,166,10.9,190,Diabetes Risk
+34,91,12.0,242,Heart Risk
+63,221,10.6,281,Multiple Risks
+20,202,14.9,328,Diabetes Risk
+47,124,10.6,157,Anemia Risk
+51,233,7.4,249,Multiple Risks
+54,112,9.6,237,Anemia Risk
+79,78,10.4,260,Anemia Risk
+79,227,12.2,128,Diabetes Risk
+31,223,14.7,242,Diabetes Risk
+47,86,11.6,154,Anemia Risk
+21,103,15.3,197,Normal
+29,235,14.0,128,Diabetes Risk
+46,215,17.8,256,Diabetes Risk
+20,195,8.8,278,Multiple Risks
+41,196,12.0,205,Diabetes Risk
+31,100,14.6,319,Heart Risk
+30,234,8.2,280,Multiple Risks
+72,123,17.2,157,Normal
+32,114,7.7,271,Anemia Risk
+21,154,17.2,340,Diabetes Risk
+68,99,8.2,179,Anemia Risk
+57,127,13.5,350,Heart Risk
+53,243,15.6,259,Diabetes Risk
+52,235,15.8,194,Diabetes Risk
+22,111,14.7,154,Normal
+58,116,13.2,268,Heart Risk
+20,229,14.4,252,Diabetes Risk
+28,232,10.5,243,Multiple Risks
+39,157,17.3,168,Diabetes Risk
+36,125,11.6,217,Anemia Risk
+54,158,17.4,201,Diabetes Risk
+48,250,9.4,338,Multiple Risks
+85,103,15.8,280,Heart Risk
+71,149,14.2,317,Diabetes Risk
+30,223,16.7,194,Diabetes Risk
+29,135,15.0,348,Heart Risk
+19,121,12.3,334,Heart Risk
+28,180,8.7,331,Multiple Risks
+38,211,16.8,315,Diabetes Risk
+33,104,11.8,183,Anemia Risk
+76,94,16.9,303,Heart Risk
+25,190,14.8,337,Diabetes Risk
+58,197,17.9,301,Diabetes Risk
+35,234,15.6,135,Diabetes Risk
+29,213,14.6,343,Diabetes Risk
+72,218,9.8,179,Diabetes Risk
+62,150,17.2,236,Diabetes Risk
+63,109,14.1,306,Heart Risk
+59,248,11.1,330,Multiple Risks
+36,177,11.7,184,Diabetes Risk
+75,239,12.5,159,Diabetes Risk
+19,206,9.6,202,Diabetes Risk
+52,167,9.0,144,Diabetes Risk
+65,141,17.8,232,Diabetes Risk
+57,205,14.9,170,Diabetes Risk
+68,179,11.5,273,Multiple Risks
+21,94,16.7,148,Normal
+68,102,12.0,191,Normal
+67,223,10.3,175,Diabetes Risk
+70,139,8.5,204,Anemia Risk
+84,221,7.1,203,Diabetes Risk
+63,151,10.8,338,Multiple Risks
+79,155,13.6,122,Diabetes Risk
+49,145,10.5,289,Multiple Risks
+28,80,8.1,318,Anemia Risk
+36,76,9.2,163,Anemia Risk
+33,244,14.8,202,Diabetes Risk
+46,201,16.7,122,Diabetes Risk
+65,222,8.6,178,Diabetes Risk
+67,249,7.8,237,Diabetes Risk
+81,87,16.4,198,Normal
+20,245,13.9,168,Diabetes Risk
+29,108,15.9,281,Heart Risk
+19,152,11.4,290,Multiple Risks
+49,71,15.1,287,Heart Risk
+66,163,15.8,120,Diabetes Risk
+43,219,16.1,330,Diabetes Risk
+75,226,10.5,235,Diabetes Risk
+79,226,11.9,239,Diabetes Risk
+54,116,16.1,233,Normal
+36,210,17.4,245,Diabetes Risk
+68,94,7.5,172,Anemia Risk
+22,100,11.1,196,Anemia Risk
+68,116,9.9,279,Anemia Risk
+73,160,11.4,233,Diabetes Risk
+23,173,14.0,262,Diabetes Risk
+22,137,11.3,138,Anemia Risk
+23,90,7.8,221,Anemia Risk
+71,231,8.0,173,Diabetes Risk
+71,71,14.6,216,Normal
+82,113,15.4,121,Normal
+30,90,14.9,173,Normal
+45,166,9.1,347,Multiple Risks
+52,178,8.0,201,Diabetes Risk
+35,85,12.4,137,Normal
+56,188,11.0,266,Multiple Risks
+42,118,15.9,283,Heart Risk
+67,242,11.6,194,Diabetes Risk
+66,111,14.3,186,Normal
+71,200,12.8,302,Diabetes Risk
+52,91,14.0,284,Heart Risk
+53,127,15.7,187,Normal
+79,171,15.9,247,Diabetes Risk
+85,188,8.3,253,Multiple Risks
+84,248,17.7,139,Diabetes Risk
+35,78,12.6,165,Normal
+19,245,13.1,264,Diabetes Risk
+80,172,15.5,164,Diabetes Risk
+54,147,7.6,315,Multiple Risks
+80,88,15.3,222,Normal
+51,159,17.8,143,Diabetes Risk
+50,144,17.5,208,Diabetes Risk
+35,126,14.9,210,Normal
+76,219,14.4,315,Diabetes Risk
+29,74,15.0,144,Normal
+20,89,15.3,315,Heart Risk
+72,90,11.8,311,Anemia Risk
+35,233,16.3,338,Diabetes Risk
+36,117,15.7,190,Normal
+24,179,16.9,238,Diabetes Risk
+78,249,16.4,282,Diabetes Risk
+26,104,15.6,263,Heart Risk
+47,228,16.4,313,Diabetes Risk
+25,99,16.6,135,Normal
+34,159,16.7,301,Diabetes Risk
+44,72,7.1,131,Anemia Risk
+54,101,12.9,195,Normal
+32,113,16.1,305,Heart Risk
+19,102,16.3,138,Normal
+18,247,15.6,154,Diabetes Risk
+25,210,11.4,181,Diabetes Risk
+35,230,12.3,230,Diabetes Risk
+28,79,9.4,240,Anemia Risk
+33,228,17.3,267,Diabetes Risk
+44,180,7.6,190,Diabetes Risk
+22,112,11.5,201,Anemia Risk
+63,129,16.9,298,Heart Risk
+85,114,7.1,309,Anemia Risk
+47,103,8.7,262,Anemia Risk
+38,141,16.7,224,Diabetes Risk
+84,168,17.2,126,Diabetes Risk
+57,212,16.5,228,Diabetes Risk
+58,230,10.3,219,Diabetes Risk
+75,130,17.2,175,Normal
+20,134,9.9,278,Anemia Risk
+68,184,13.7,327,Diabetes Risk
+84,185,7.6,317,Multiple Risks
+79,139,12.3,141,Normal
+62,122,15.5,139,Normal
+62,223,17.4,225,Diabetes Risk
+74,127,17.8,179,Normal
+35,240,10.0,302,Multiple Risks
+26,150,11.7,235,Diabetes Risk
+46,162,13.5,143,Diabetes Risk
+20,213,10.8,318,Multiple Risks
+21,130,10.4,344,Anemia Risk
+29,178,14.3,215,Diabetes Risk
+68,157,16.6,256,Diabetes Risk
+44,88,17.7,292,Heart Risk
+18,170,10.0,186,Diabetes Risk
+51,79,16.4,256,Heart Risk
+57,94,15.9,153,Normal
+32,111,13.8,234,Normal
+68,186,14.6,219,Diabetes Risk
+53,139,17.8,147,Normal
+23,242,9.9,143,Diabetes Risk
+62,186,15.3,127,Diabetes Risk
+31,136,15.3,167,Normal
+35,129,13.1,204,Normal
+31,243,8.1,323,Multiple Risks
+59,90,17.0,310,Heart Risk
+47,239,13.4,190,Diabetes Risk
+77,119,9.6,303,Anemia Risk
+28,202,17.3,298,Diabetes Risk
+27,191,10.1,147,Diabetes Risk
+50,71,10.5,217,Anemia Risk
+53,120,17.6,177,Normal
+50,161,9.7,186,Diabetes Risk
+27,200,13.4,169,Diabetes Risk

@@ -1,0 +1,67 @@
+/* Styles for the Health Predictor UI */
+
+body {
+  background: #f5f7fb;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.card {
+  border: 1px solid #e6e9ef;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+table thead th {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #6b7280;
+  font-weight: 600;
+}
+
+table tbody td {
+  vertical-align: middle;
+}
+
+.remarks-cell {
+  max-width: 320px;
+  white-space: normal;
+  font-size: 0.88rem;
+  color: #374151;
+}
+
+/* condition tag colors */
+.badge-condition {
+  font-weight: 500;
+  padding: 0.4em 0.7em;
+  border-radius: 999px;
+}
+.badge-Normal { background: #d1fae5; color: #065f46; }
+.badge-Anemia { background: #fee2e2; color: #991b1b; }
+.badge-Diabetes { background: #fef3c7; color: #92400e; }
+.badge-Heart { background: #fde2e4; color: #9d174d; }
+.badge-Multiple { background: #ede9fe; color: #5b21b6; }
+.badge-Other { background: #e5e7eb; color: #374151; }
+
+.btn-icon {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.invalid-feedback {
+  display: block;
+  min-height: 1.1em;
+}
+
+/* hide the placeholder error space until a field is actually invalid */
+input.form-control:not(.is-invalid):not(.is-valid) ~ .invalid-feedback {
+  visibility: hidden;
+}
+
+#previewBox {
+  white-space: pre-wrap;
+}
